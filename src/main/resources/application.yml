@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    driverClassName: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/wallet
+    username: user
+    password: ${DB_PASSWORD}
+
+  liquibase:
+    change-log: classpath:/db.changelog/changelog-main.xml
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: none
+    # show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+
+app:
+  controller:
+    base-path: '/api/v1'
+    wallets-path: '/wallets'
+    wallet-operations-path: '/wallet'
+
+    endpoints:
+      wallets: "${app.controller.base-path}${app.controller.wallets-path}"
+      wallet-operations: "${app.controller.base-path}${app.controller.wallet-operations-path}"
